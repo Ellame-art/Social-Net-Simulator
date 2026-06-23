@@ -1,0 +1,117 @@
+SOCIALNET SIMULATOR
+
+1. INTRODUCTION
+This program implements a command-line simulator for a social network backend called "SocialNet". It supports user creation, friendships, and user posts.
+
+Core Data Structures:
+- Graph: represents users and friendships (undirected)
+- AVL Tree: stores posts of each user, ordered by creation time
+
+2. FILES
+1. main.cpp       - Full implementation of the simulator
+2. compile.sh     - Shell script to compile the program
+3. README.txt     - Instructions, command details, and edge case handling
+
+3. COMPILATION
+To compile the program, run the following command in the terminal:
+    sh compile.sh
+
+This creates an executable named 'SocialNet' in the same directory.
+
+4. RUNNING THE PROGRAM
+To run the program:
+    ./SocialNet
+
+or to use an input file:
+    ./SocialNet < input.txt
+
+Press Ctrl+D (Linux/Mac) or Ctrl+Z (Windows) to stop manual input.
+
+5. COMMANDS AND FUNCTION MAPPING
+Command: ADD_USER <username>
+Function: addUser()
+    Edge Cases:
+    - If user already exists → print "User already exists"
+    - Otherwise → no output
+
+Command: ADD_FRIEND <username1> <username2>
+Function: addFriend()
+    Edge Cases:
+    - Any user does not exist → print "User not found"
+    - User tries to friend themselves → print "Cannot friend yourself"
+    - Already friends → print "Friend already exists"
+    - Otherwise → no output
+
+Command: LIST_FRIENDS <username>
+Function: listFriends()
+    Edge Cases:
+    - User does not exist → print "User not found"
+    - No friends → print "No friends exist"
+    - Otherwise → print all friends in alphabetical order
+
+Command: SUGGEST_FRIENDS <username> <N>
+Function: suggestFriends()
+    Edge Cases:
+    - User not found → print "User not found"
+    - Invalid N (<= 0) → print "Invalid number"
+    - No suggestions → print "None"
+    - Otherwise → print up to N suggested usernames
+
+Command: DEGREES_OF_SEPARATION <username1> <username2>
+Function: degreesOfSeparation()
+    Edge Cases:
+    - Same user → print "0"
+    - Any user not found → print "-1"
+    - No path exists → print "-1"
+    - Otherwise → print distance as an integer
+
+Command: ADD_POST <username> "<content>"
+Function: addPost()
+    Edge Cases:
+    - User not found → print "User not found"
+    - Otherwise → no output
+
+Command: OUTPUT_POSTS <username> <N>
+Function: outputPosts()
+    Edge Cases:
+    - User not found → print "User not found"
+    - Invalid N (0 or < -1) → print "Invalid value of N"
+    - No posts → print "No posts"
+    - N = -1 or greater than total posts → print all posts
+    - Otherwise → print N latest posts
+
+6. DATA STRUCTURES USED
+- Graph implemented using unordered_map<string, vector<int>> for adjacency list.
+- AVL Tree implemented manually for post storage per user.
+- Global timestamp ensures chronological post order.
+- BFS (queue) used for degrees of separation calculation.
+
+
+7. LIBRARIES USED
+- <iostream>       - Input/output handling
+- <queue>          - For BFS traversal in degree computation
+- <algorithm>      - For transform() and sort()
+- <vector>         - For storing adjacency lists and results
+- <string>         - For handling usernames and posts
+- <unordered_map>  - For user lookup and graph storage
+
+
+8. NOTES
+- All usernames are internally converted to lowercase for uniformity.
+- Usernames in all outputs are printed in lowercase.
+- Post content is case-sensitive and printed exactly as entered.
+- A user cannot be friends with themselves.
+- Duplicate users are not allowed; if attempted, an error message is printed.
+- If a friendship is repeated, "Friend already exists" is printed.
+- If N in SUGGEST_FRIENDS or OUTPUT_POSTS is invalid (≤ 0 and not -1), the program prints an error message and continues.
+- Input commands are case-insensitive.
+- The program continues to accept input until EOF (Ctrl+D or Ctrl+Z).
+- Whitespace and multiple spaces in commands are safely ignored using getline and string parsing.
+- Friendship graph is undirected and symmetric — if A is a friend of B, B is automatically friend of A.
+- AVL Trees are self-balanced after every post insertion.
+- The AVL Tree stores posts sorted by timestamp; newest posts are printed first.
+- In case of ties in friend suggestions (same mutual count), usernames are printed in alphabetical order.
+- Error handling ensures invalid commands do not crash the program.
+
+9. EXITING
+Press Ctrl + D (Linux/macOS) or Ctrl + Z (Windows) to stop providing input.
